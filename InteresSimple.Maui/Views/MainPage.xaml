@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:InteresSimple.Maui.ViewModels"
              x:Class="InteresSimple.Maui.Views.MainPage"
              Title="Interés Simple">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
 
     <VerticalStackLayout Padding="20" Spacing="20">
 
@@ -22,38 +27,43 @@
                        VerticalOptions="Center"
                        HorizontalOptions="End" />
                 <Entry Grid.Row="0" Grid.Column="1"
-                       Keyboard="Numeric" />
+                       Keyboard="Numeric"
+                       Text="{Binding MontoInicial}" />
 
                 <Label Grid.Row="1" Grid.Column="0"
                        Text="Tasa de interés (%):"
                        VerticalOptions="Center"
                        HorizontalOptions="End" />
                 <Entry Grid.Row="1" Grid.Column="1"
-                       Keyboard="Numeric" />
+                       Keyboard="Numeric"
+                       Text="{Binding TasaInteres}" />
 
                 <Label Grid.Row="2" Grid.Column="0"
                        Text="Duración en años:"
                        VerticalOptions="Center"
                        HorizontalOptions="End" />
                 <Entry Grid.Row="2" Grid.Column="1"
-                       Keyboard="Numeric" />
+                       Keyboard="Numeric"
+                       Text="{Binding DuracionAños}" />
             </Grid>
         </Border>
 
         
         <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
-            <Button Text="Calcular" />
-            <Button Text="Limpiar" />
+            <Button Text="Calcular" Command="{Binding CalcularCommand}" />
+            <Button Text="Limpiar" Command="{Binding LimpiarCommand}" />
         </HorizontalStackLayout>
 
         
         <Border Stroke="AliceBlue" StrokeThickness="1" Padding="15">
             <VerticalStackLayout Spacing="8">
                 <Label Text="Importe del interés anual:" />
-                <Label HorizontalOptions="Center" FontSize="16" />
+                <Label Text="{Binding InteresAnual}"
+                       HorizontalOptions="Center" FontSize="16" />
 
                 <Label Text="Importe total del préstamo al final del periodo:" />
-                <Label HorizontalOptions="Center" FontSize="16" />
+                <Label Text="{Binding ImporteTotal}"
+                       HorizontalOptions="Center" FontSize="16" />
             </VerticalStackLayout>
         </Border>
 
